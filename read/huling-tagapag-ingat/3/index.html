@@ -264,6 +264,8 @@
   .page .nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;font-family:var(--sans)}
   .page .nav a,.page .nav span{padding:.7rem 1.2rem;border:1.5px solid var(--rule);border-radius:8px;text-decoration:none;font-size:.9rem;color:inherit}
   .page .nav span{opacity:.45}
+  .page .nav.solo{justify-content:center}
+  .page p.share-row{text-indent:0;text-align:center;margin-top:1.4rem;font-family:var(--sans)}
   .page .nav .nav-sel{flex:1;min-width:0;padding:.7rem .6rem;border:1.5px solid var(--rule);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:.9rem;text-align:center;text-align-last:center}
   .page .nav .nav-sel option{color:#222;background:#fff}
   .r-bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:.55rem 5vw .7rem;background:var(--ui);color:var(--ui-fg);border-top:1px solid var(--rule);font-family:var(--sans);font-size:.82rem}
@@ -2750,6 +2752,8 @@ var WORKS = [
     }
     h+='<p class="orn" aria-hidden="true">\u2605 \u2605 \u2605</p><p class="end">'+esc(c.endNote||'Wakas')+'</p><div class="nav">';
     var prev=w.chapters[n-2], next=w.chapters[n];
+    if(w.chapters.length<2){ h=h.replace(/<div class="nav">$/,'<div class="nav solo"><a href="#/w/'+w.id+'">Bumalik sa detalye</a>'); }
+    else{
     h+=prev&&!prev.soon?'<a href="#/read/'+w.id+'/'+(n-1)+'">&larr; Nakaraan</a>':'<span aria-disabled="true">&larr; Nakaraan</span>';
     h+='<select class="nav-sel" aria-label="Pumili ng kabanata" onchange="if(this.value)location.hash=this.value">';
     w.chapters.forEach(function(ch,i){
@@ -2758,6 +2762,7 @@ var WORKS = [
     });
     h+='</select>';
     h+=next?(next.soon?'<span aria-disabled="true">Susunod: malapit na</span>':'<a href="#/read/'+w.id+'/'+(n+1)+'">Susunod &rarr;</a>'):'<a href="#/w/'+w.id+'">Bumalik sa detalye</a>';
+    }
     h+='</div><p class="share-row"><button type="button" class="cm-btn" data-share>Ibahagi ang kabanatang ito</button></p>'+subForm('sub-email-ch');
     $('chapter').innerHTML=h;
     mountComments(w,n);
