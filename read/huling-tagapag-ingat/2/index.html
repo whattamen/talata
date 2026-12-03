@@ -125,6 +125,7 @@
   .tile:nth-child(2){grid-column:8 / 13;background:var(--tile2);margin-top:2.5rem}
   .tile:nth-child(3){grid-column:1 / 6;background:var(--tile3)}
   .tile:nth-child(4){grid-column:6 / 13;background:var(--tile4);margin-top:2rem}
+  .tile:nth-child(5){grid-column:3 / 11;background:var(--tile1);margin-top:0}
   .tile svg{position:absolute;right:-6%;top:-12%;width:52%;height:150%;opacity:.8}
   .tile h3{position:relative;font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05;color:var(--head)}
   .tile p{position:relative;font-family:var(--sans);font-size:.92rem;color:var(--text);margin-top:.45rem;max-width:20rem}
@@ -2674,7 +2675,7 @@ var WORKS = [
     h += ticker();
     h += resumeStrip();
     h += '<div id="latest-box"></div>';
-    h += '<section class="section" aria-labelledby="browse"><h2 id="browse">Mga Istante</h2><p class="sub">Apat na istante. Pumili ng isa at magsimula kahit saan.</p><div class="cats">';
+    h += '<section class="section" aria-labelledby="browse"><h2 id="browse">Mga Istante</h2><p class="sub">Limang istante. Pumili ng isa at magsimula kahit saan.</p><div class="cats">';
     Object.keys(CATS).forEach(function(k){
       var n=inCat(k).length;
       h += '<a class="tile t-'+k+'" href="#/c/'+k+'"><svg aria-hidden="true"><use href="#'+CATS[k].art+'"/></svg>'+
