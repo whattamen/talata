@@ -97,7 +97,11 @@ for w in WORKS:
         if c.get('soon'):
             continue
         paras = ''.join(f'<p>{em(x)}</p>' for x in c.get('paras', []))
-        first = (c.get('paras') or [w['title']])[0]
+        if c.get('panels'):
+            paras = ''.join(f'<figure><img src="{pn["src"]}" alt="{esc(pn.get("alt",""))}">' +
+                            (''.join(f'<figcaption>{esc(t)}</figcaption>' for t in ([pn["cap"]] if isinstance(pn.get("cap"), str) else pn.get("cap", []))))
+                            + '</figure>' for pn in c['panels'])
+        first = (c.get('paras') or [(c.get('panels') or [{}])[0].get('alt') or w['title']])[0]
         pages.append((f'read/{w["id"]}/{i}', f'{c["label"]} — {w["title"]}', snip(first, 160), img, 'article',
                       f'<h1>{esc(w["title"])}</h1><h2>{esc(c["label"])}: {esc(c.get("title",""))}</h2>{paras}'))
 

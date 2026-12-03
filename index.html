@@ -260,6 +260,10 @@
   .page p.first,.page p.nodent{text-indent:0}
   .page p.quote{text-align:center;font-style:italic;text-indent:0}
   .page p.stanza{text-indent:0;margin-bottom:1.6em}
+  .page .strip{max-width:640px;margin:1.2rem auto 0}
+  .page figure.cpanel{margin:0 0 .6rem}
+  .page figure.cpanel img{display:block;width:100%;height:auto;background:#111}
+  .page figure.cpanel figcaption{font-family:var(--sans);font-size:.95em;line-height:1.5;font-style:italic;text-align:center;padding:.7rem .5rem 1.4rem;opacity:.92}
   .page .end{text-align:center;text-indent:0;margin-top:3rem;opacity:.7;font-style:italic}
   .page .nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;font-family:var(--sans)}
   .page .nav a,.page .nav span{padding:.7rem 1.2rem;border:1.5px solid var(--rule);border-radius:8px;text-decoration:none;font-size:.9rem;color:inherit}
@@ -622,7 +626,7 @@ html[data-grace] #splash .sp-text{color:var(--head)}
 </style>
 </head>
 <body>
-<!--NS--><noscript><main><h1>Talata</h1><p>Novels, kids&#x27; short stories, alamat, and tula in Tagalog and English, on Talata.</p><ul><li><a href="/w/huling-tagapag-ingat/">Ang Huling Tagapag-ingat ng Tala</a></li><li><a href="/w/ang-labindalawa/">Ang Labindalawa</a></li><li><a href="/w/ang-baston-ng-hangganan/">Ang Baston ng Hangganan</a></li><li><a href="/w/alamat-ng-kuliglig/">Alamat ng Kuliglig</a></li><li><a href="/w/alamat-ng-pinya/">Alamat ng Pinya</a></li><li><a href="/w/tula-bago-sumikat-ang-araw/">Bago Sumikat ang Araw</a></li><li><a href="/w/tula-lambat/">Lambat</a></li><li><a href="/w/tula-tahimik-na-kandila/">Tahimik na Kandila</a></li><li><a href="/w/the-turtle-and-the-lizard/">Ang Pagong at ang Butiki</a></li><li><a href="/w/juan-gathers-guavas/">Si Juan at ang mga Bayabas</a></li><li><a href="/w/fansler-suans-good-luck/">Ang Swerte ni Suan</a></li></ul></main></noscript><!--/NS-->
+<!--NS--><noscript><main><h1>Talata</h1><p>Novels, kids&#x27; short stories, alamat, and tula in Tagalog and English, on Talata.</p><ul><li><a href="/w/huling-tagapag-ingat/">Ang Huling Tagapag-ingat ng Tala</a></li><li><a href="/w/ang-labindalawa/">Ang Labindalawa</a></li><li><a href="/w/ang-baston-ng-hangganan/">Ang Baston ng Hangganan</a></li><li><a href="/w/ang-pastol/">Ang Pastol</a></li><li><a href="/w/ang-pastol-komiks/">Ang Pastol</a></li><li><a href="/w/alamat-ng-kuliglig/">Alamat ng Kuliglig</a></li><li><a href="/w/alamat-ng-pinya/">Alamat ng Pinya</a></li><li><a href="/w/tula-bago-sumikat-ang-araw/">Bago Sumikat ang Araw</a></li><li><a href="/w/tula-lambat/">Lambat</a></li><li><a href="/w/tula-tahimik-na-kandila/">Tahimik na Kandila</a></li><li><a href="/w/the-turtle-and-the-lizard/">Ang Pagong at ang Butiki</a></li><li><a href="/w/juan-gathers-guavas/">Si Juan at ang mga Bayabas</a></li><li><a href="/w/fansler-suans-good-luck/">Ang Swerte ni Suan</a></li></ul></main></noscript><!--/NS-->
 <div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-word"><span class="sp-text">Talata</span><svg class="sp-quill" viewBox="0 0 64 64" focusable="false"><g><path d="M56 5 C37 6 21 18 14 39 L9 56 L15 50 C17 46 19 44 23 42 C42 38 54 24 56 5 Z" fill="#F7C83B" stroke="#161512" stroke-width="1.6" stroke-linejoin="round"/><path d="M54 8 L9 56" stroke="#161512" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M44 14 L37 21 M38 19 L32 26 M33 26 L27 32 M27 33 L21 38 M47 20 L40 26 M41 26 L35 32 M35 33 L29 38" stroke="#161512" stroke-width="1" stroke-linecap="round" fill="none" opacity=".7"/></g></svg><svg class="sp-ink" viewBox="0 0 120 10" preserveAspectRatio="none" focusable="false"><path d="M2 6 C14 1 22 9 36 5 S58 2 72 6 S98 9 118 4" fill="none" stroke="#F7C83B" stroke-width="2.4" stroke-linecap="round" pathLength="100"/></svg></div><div class="sp-bay" lang="tl-Tglg">ᜆᜎᜆ</div></div></div>
 
 <!-- Shared artwork. Everything uses currentColor so covers (white) and tiles (soft blue) can recolor it. -->
@@ -791,7 +795,7 @@ html[data-grace] #splash .sp-text{color:var(--head)}
     <a href="#/" data-nav="home"><span class="n-en">Tahanan</span><span class="n-bay" lang="tl-Tglg" aria-hidden="true">ᜆᜑᜈᜈ᜔</span></a>
     <a href="/laro.html" class="nav-laro"><span class="n-en">🎮 Laro</span><span class="n-bay" lang="tl-Tglg" aria-hidden="true">ᜎᜇᜓ</span></a>
     <div class="nd"><a href="#/katha" data-nav="katha" aria-haspopup="true" aria-expanded="false"><span class="n-en">Katha ▾</span><span class="n-bay" lang="tl-Tglg" aria-hidden="true">ᜃᜆ</span></a>
-      <div class="dd" role="menu"><a role="menuitem" href="#/c/novel">📖 Nobela</a><a role="menuitem" href="#/c/kids">🧒 Kuwentong Pambata</a><a role="menuitem" href="#/c/alamat">🌋 Alamat</a><a role="menuitem" href="#/c/tula">🕯 Tula</a></div></div>
+      <div class="dd" role="menu"><a role="menuitem" href="#/c/novel">📖 Nobela</a><a role="menuitem" href="#/c/komiks">🎞 Komiks</a><a role="menuitem" href="#/c/kids">🧒 Kuwentong Pambata</a><a role="menuitem" href="#/c/alamat">🌋 Alamat</a><a role="menuitem" href="#/c/tula">🕯 Tula</a></div></div>
     <div class="nd"><a href="#/learn" data-nav="learn" aria-haspopup="true" aria-expanded="false"><span class="n-en">Aralin ▾</span><span class="n-bay" lang="tl-Tglg" aria-hidden="true">ᜀᜇᜎᜒᜈ᜔</span></a>
       <div class="dd" role="menu"><a role="menuitem" href="#/learn">🔤 Aralin</a><a role="menuitem" href="#/learn/laro">🎮 Laro</a><a role="menuitem" href="#/learn/info">📚 Materyales at Info</a></div></div>
   </nav>
@@ -895,6 +899,7 @@ var AUTHORS = {
 
 var CATS = {
   novel:  {name:'Nobela',             art:'art-map',   blurb:'Mahahabang kuwento, kabanata-kabanata.'},
+  komiks: {name:'Komiks',             art:'art-stars', blurb:'Mga kuwentong may larawan, binabasa nang paibaba.'},
   kids:   {name:'Kuwentong Pambata', art:'art-stars', blurb:'Maiikli at magiliw na kuwento para sa mga batang mambabasa.'},
   alamat: {name:'Alamat',            art:'art-sun',   blurb:'Mga kuwento kung paano nagsimula ang mga bagay.'},
   tula:   {name:'Tula',              art:'art-lines', blurb:'Mga tula sa Tagalog at Ingles.'}
@@ -1980,6 +1985,213 @@ var WORKS = [
   ]
 },
 {
+  "id": "ang-pastol",
+  "cat": "novel",
+  "coverBg": "/img/komiks/03-kristal.jpg",
+  "title": "Ang Pastol",
+  "subtitle": "The Shepherds",
+  "language": "Tagalog",
+  "status": "Ongoing",
+  "tags": ["Sci-fi", "Aksyon", "Tagalog"],
+  "lead": "Thirty-five years after the first battle, the highest Guide asks for a firefighter in Manila: not young, not the strongest.",
+  "synopsis": ["Tatlumpu’t limang taon na ang nakalipas, nagpadala ang sangkatauhan ng walong daan at labindalawang sundalo laban sa mga Maninila. Pito ang nakabalik, dala ang isang pelikulang nagbuklod sa buong mundo.", "Ngayon, ang pinakamataas sa mga Gabay, na hindi pa pumili ng sinuman sa loob ng tatlumpu’t limang taon, ay humihingi sa isang bumbero sa Maynila. Hindi na siya bata. Hindi siya ang pinakamalakas."],
+  "world": /*WORLD-START:ang-pastol*/[]/*WORLD-END:ang-pastol*/,
+  "chapters": [
+    /*CHAPTERS-START:ang-pastol*/
+{
+  "label": "Kabanata 1",
+  "title": "Ang Pagtanggap ng Liwanag",
+  "free": true,
+  "paras": [
+    "Labinsiyam na minuto at apatnapu't dalawang segundo ang haba ng pelikula. Alam iyon ng bawat batang Pilipino, kasi itinuro iyon sa paaralan, katabi ng petsa ng Araw ng Kalayaan at ng pangalan ng mga bayani.",
+    "Hindi ito pelikula, sa totoo lang. Kuha ito ng kamerang nakakabit sa helmet ng isang sundalo, at ang sundalong iyon ay hindi na nakauwi.",
+    "Nagsisimula ito sa itim na screen at sa maliit na puting numero sa kanto: REC 00:00:01.",
+    "Pagkatapos ay bumubukas ang mundo, at hindi iyon ang mundo natin. Bukirin ng kristal sa ilalim ng dalawang buwan, bawat tangkay ay kumikislap na parang nagyelong tubig. Walong daan at labindalawang sundalo ang nakatayo sa gitna, magulo ang hanay, nanginginig ang mga kamay sa ibabaw ng riple. May boses sa radyo na paulit-ulit: *Pormasyon! Pormasyon!*",
+    "Pagkatapos ay lumilitaw ang anino sa langit.",
+    "Lumalaki ito. Walang tunog. Iyon ang pinakamahirap panoorin, sabi ng mga matatanda: ang katahimikan bago ang lahat.",
+    "Pagkatapos ay puting-puti na ang screen.",
+    "Kapag bumalik ang larawan, nanginginig na ito, at nakikita na ang mga Maninila. Hindi sila hayop. Hindi sila kahawig ng kahit anong may pangalan sa mundo natin. May mga katawang pinagdugtong-dugtong, may mga mukhang hindi dapat nasa ganoong lugar. Naririnig ang hingal ng sundalong may kamera, at ang bulong niya: *Hindi iyan mga hayop... hindi iyan...*",
+    "Sa huling ilang segundo, humaharap siya sa kamera. Hindi na makita ang mukha niya sa likod ng gasgas na salamin ng helmet.",
+    "*Sabihin ninyo sa kanila...*",
+    "Putol.",
+    "Itim na screen. REC 00:19:42. SIGNAL LOST.",
+    "Pitong tao lang ang nakabalik mula sa walong daan at labindalawa, at ang kamerang iyon ang dala nila.",
+    "❖",
+    "Tatlumpu't limang taon na ang nakalipas mula noon.",
+    "Sa bulwagan ng United Nations sa New York, sa ika-tatlumpu't limang anibersaryo, pinanood ng buong mundo ang pelikula sa huling pagkakataon ngayong taon. Daan-daang tao ang nakaupo at nakatayo, at walang umuubo. Ang huling frame ng pelikula ay nanatili sa monitor, luma na at gasgas, at hindi pa rin nalilimutan.",
+    "Sa harap ng bulwagan, may pitong upuan.",
+    "Nakaupo roon ang pitong nakabalik. Mukha silang nasa kalagitnaan ng dalawampu hanggang tatlumpu, makikinis ang mukha, mga kabataan. Pero ang mata nila ay hindi mata ng kabataan. Luma ang mga iyon. Hindi sila tumitingin sa kamera, at hindi sila tumitingin sa isa't isa.",
+    "Sa isa sa mga upuan, si Kapitan Lorena Salazar ay nakatingin sa monitor, sa huling frame.",
+    "*Hindi nila nakita ang lahat,* naisip niya. At tulad ng nakaraang tatlumpu't apat na taon, hindi niya sinabi ito nang malakas.",
+    "Sa likuran ng pito, nakatayo sa hanay ang mga Pastol, naka-uniporme, tuwid ang likod. Halos lahat sa kanila ay mukhang kabataan, kahit may ilang higit sa limampu na ang totoong edad. Walang kahit isa ang mukhang masaya.",
+    "At sa dulo ng hanay, may isang lalaking hindi kasama sa larawan ng iba.",
+    "Hindi niya alam na may nakapansin sa kanya. Pero kung titingnan ang larawang ipinalabas ng mga pahayagan kinabukasan, malinaw ang pagkakaiba: sa hanay ng mga mukhang bata, may isang lalaking tatlumpu't walong taong gulang at mukhang tatlumpu't walo, may uban sa sentido, may guhit sa tabi ng mata, at hindi mukhang kabataan.",
+    "Pero bago pa siya tumayo sa hanay na iyon, may umagang kailangang daanan. Magsisimula tayo roon, sa Maynila, at sa sunog.",
+    "❖",
+    "Kahel ang kulay ng Maynila sa umaga.",
+    "Mataas na ang mga tore ngayon, at may mga drone na lumilipad sa pagitan ng mga gusali, at may mga karatulang kumikislap na hindi na kailangang basahin dahil kusa nang nagsasalita. Pero hindi pa rin nawala ang dyipni, ang busina, ang usok ng ihaw-ihaw sa kanto, at ang amoy ng kape sa bangketa. Kahit gaano pa kataas ang tore, may tindera pa rin ng taho sa ilalim nito.",
+    "Umaalingawngaw ang sirena sa makitid na kalsada ng isang barangay sa Tondo. Mula sa ikatlong palapag ng isang lumang apartment, nagbubuga ng itim na usok ang bintana.",
+    "Bumaba si Nuhra Dimaculangan mula sa trak ng bumbero.",
+    "Tatlumpu't walong taong gulang siya. Mabigat ang gamit niya, kulay kahel at itim ang turnout gear. May peklat sa kaliwang kilay niya, at kung aalisin ang guwantes, may bakas ng paso sa kanang braso, na bahagyang tinatakpan ng lumang tinta. May uban sa gilid ng buhok niya, at pagod ang mukha niya, pero matatag ang tindig. Hindi siya malaki. Hindi siya mukhang bayani. Mukha siyang taong sanay na maghintay hanggang matapos ang mabigat na gawain.",
+    "\"Nuhra,\" sabi ng kasamahan niyang si Bong, hawak ang hose, nakatingin sa itaas. \"Delikado na. Sumisikip na ang hagdan.\"",
+    "\"May tao pa?\"",
+    "\"Isang bata raw. Hindi pa lumalabas.\"",
+    "Hindi na sumagot si Nuhra. Isinuot niya ang maskara, hinigpitan ang tangke, at pumasok.",
+    "Itim ang loob. Hindi madilim, itim, ang klase ng kadilimang may bigat at amoy. Dumikit ang init sa balat niya kahit sa makapal na gear. Umakyat siya nang dahan-dahan, isang hakbang bawat paghinga, binibilang ang mga baitang na hindi niya nakikita. Hindi siya nagmamadali. Natutunan niyang matagal na ang nagmamadali sa sunog ay iyon din ang unang namamatay.",
+    "Sa ikatlong palapag, may umiiyak.",
+    "Nasa sulok ng silid ang bata, batang babae, siguro anim o pitong taong gulang, nakaupo sa sahig, hawak ang laylayan ng sariling damit. Hindi siya sumisigaw. Umiiyak lang siya nang tahimik, ang klase ng iyak ng batang natutong walang darating.",
+    "\"Hello,\" sabi ni Nuhra, mahinahon, mababa ang boses. Lumuhod siya para magpantay sila. \"Nuhra ang pangalan ko. Ikaw?\"",
+    "Umiling lang ang bata.",
+    "\"Okay lang. Hindi mo kailangang sabihin.\" Inilahad niya ang kamay. \"Hindi ka namin iiwan. Hawakan mo ang kamay ko.\"",
+    "Humawak ang bata.",
+    "Sa sandaling iyon, may gumuho sa itaas nila.",
+    "Dumagundong ang kisame. Bumagsak ang mga kahoy at baga, at nagbago ang hugis ng silid sa isang tibok ng puso. Hinila niya ang bata papalapit at niyakap, iniyuko ang sarili para sa kanya ang lahat ng bagsak.",
+    "Pagkatapos, nang tumigil, nagkaroon ng sandaling tahimik, at doon niya narinig ang hingal ng bata. Mabilis, maikli, nahihirapan. Walang maskara ang bata. Ang usok ay pumapasok sa baga niya.",
+    "Hindi nag-isip si Nuhra.",
+    "Hinubad niya ang sarili niyang maskara, at inilagay ito sa mukha ng bata.",
+    "\"Huminga ka lang,\" sabi niya. \"Ako na ang bahala.\"",
+    "Pagkatapos noon, ang usok ay kanya na.",
+    "Naubo siya. Mabigat ang bawat hakbang, mabagal ang kilos ng katawan, parang lumulubog ang paa niya sa putik. Pero hindi siya bumitaw. Binuhat niya ang bata, isang kamay sa baywang nito at isa sa dingding, at nagsimula siyang bumaba, hakbang-hakbang, ubo-ubo, binibilang ang mga baitang na hindi na niya nakikita dahil sa luha at usok.",
+    "Isa. Dalawa. Tatlo.",
+    "Hindi siya nag-isip na magiging bayani. Isa lang ang laman ng isip niya: *hindi ka mag-iisa.*",
+    "Nang makalabas sila, sinalubong sila ng liwanag ng araw at palakpakan ng mga kapitbahay.",
+    "Inabot niya ang bata sa mga paramedic. Narinig niyang tumatawag ang ina ng bata mula sa karamihan, umiiyak, tumatakbo. Hindi siya lumingon. Umupo siya sa gilid ng kalsada, hinubad ang helmet, at hinayaang humaplos sa mukha niya ang hangin.",
+    "Hinihingal siya. Hindi siya nagdiriwang.",
+    "Isang ale mula sa barangay ang lumapit at nag-abot ng bote ng tubig at tuwalya. \"Salamat, Kuya Nuhra,\" sabi niya.",
+    "Ngumiti si Nuhra, maikli at nahihiya. \"Bayanihan lang po, Ate.\"",
+    "❖",
+    "Hindi pa tapos ang umaga nang huminto ang itim na sasakyan sa dulo ng kalsada.",
+    "Hindi niya ito napansin sa una. Pagod ang katawan niya at abala ang isip niya sa pagbibilang kung ilan ang naligtas, ilan ang hindi. Pero nang bumukas ang pinto ng sasakyan, tumahimik ang buong kalsada, kasi alam ng bawat taga-Tondo na may mga taong hindi bumababa sa ganoong sasakyan nang walang dahilan.",
+    "Bumaba ang isang babaeng naka-dark gray na uniporme, may maliit na insignia sa balikat. Mukha siyang nasa huling bahagi ng dalawampu, matigas ang panga, tuwid ang tindig. Pero nang tumingin siya kay Nuhra, hindi mata ng dalawampu't walong taong gulang ang tumingin.",
+    "Sa tabi niya, may isa pang opisyal na naka-puting dyaket.",
+    "\"Nuhra Dimaculangan?\" tanong ng babae.",
+    "\"Ako po.\"",
+    "\"Kapitan Lorena Salazar.\" Hindi na siya nagpaliwanag pa kung ano ang ibig sabihin noon. Alam ng lahat. \"May Gabay na humihingi sa iyo.\"",
+    "Hindi agad naintindihan ni Nuhra. Humawak siya sa tuwalya. \"Ma'am?\"",
+    "\"Hindi pa ito nangyari sa loob ng tatlumpu't limang taon,\" sabi ni Lorena. Mahinahon ang boses, pero may bahid ng isang bagay na hindi niya ginustong ipakita. \"Sumama ka sa amin.\"",
+    "❖",
+    "Tahimik ang silid. Iyon ang unang napansin ni Nuhra: walang bintana, walang orasan, walang ingay mula sa labas. Mga pader na kulay abo at isang mesang bakal sa gitna.",
+    "Sa ibabaw ng mesa, may Kristal.",
+    "Kasinlaki ito ng kamao, may mga gilid na parang pinutol ng mahusay na kamay. Pero kulay-abo ito at malabo, parang salamin na hindi pa nahuhugasan. Hindi ito kumikinang. Parang ordinaryong bato lang.",
+    "\"Iyan ba?\" tanong ni Nuhra.",
+    "\"Iyan,\" sabi ni Lorena.",
+    "Hindi siya gumalaw. Nakatingin lang siya sa Kristal, at sa kauna-unahang pagkakataon ngayong araw, naramdaman niya ang pagod na hindi galing sa sunog.",
+    "\"Ma'am,\" sabi niya, \"ako po? Hindi na po ako bata.\"",
+    "\"Iyon din ang sinabi ng lahat,\" sabi ni Lorena. Hindi siya ngumiti. \"Ang Gabay na ito ay hindi pa pumili ng kahit sino.\"",
+    "Hindi siya sumagot. Nasa isip niya ang bata kanina, ang mainit na hininga nito sa leeg niya habang bumababa sila.",
+    "At pagkatapos, kakaiba, may bumalik na alaala na hindi niya inanyayahan. Madilim na eskinita. Basag na bote sa semento. Amoy ng ulan at ng pagkabigo. At isang kamay na pumulot sa kanya mula sa lupa, kamay na hindi niya itinanong kung kanino.",
+    "Mabilis itong lumipas. Wala itong paliwanag.",
+    "Huminga siya nang malalim. Dahan-dahan, inabot niya ang kamay niya.",
+    "Hindi niya hinawakan ang Kristal. Itinapat lang niya ang palad sa ibabaw nito, ilang pulgada ang layo, parang nagpapainit sa apoy na wala pa.",
+    "Tahimik ang lahat. Tahimik pa rin.",
+    "At pagkatapos, ang kulay-abong ulap sa gitna ng Kristal ay naging mas maliwanag, na parang may kandilang sinindihan sa loob nito. Lumiwanag ito, dahan-dahan, hanggang sa naging puti-ginto, malinaw, mainit. Umangat ito mula sa mesa at lumutang sa palad niya.",
+    "Hindi siya umatras. Hindi niya alam kung bakit hindi siya natakot.",
+    "Nang lumapad ang liwanag, nakita niya sa repleksyon ng mesang bakal ang mukha niya: hindi mukha ng bayani, kundi ng taong napagod na at ngayon ay nakikinig.",
+    "\"Magandang umaga, Nuhra.\"",
+    "Ang boses ay hindi galing sa kahit saan. Mahinahon, hindi malakas, parang tinig ng isang taong matagal nang nakakakilala sa kanya.",
+    "Nagulat siya, pero hindi siya umiwas. \"Sino ka?\"",
+    "\"Tinatawag nila akong Gabay.\" May tigil, parang sinusukat ang susunod na salita. \"Tatlumpu't limang taon akong naghintay. Hindi sa pinakamalakas, kundi sa iyo.\"",
+    "Hindi nagsalita si Nuhra. Sa gilid ng mata niya, nakita niyang nanigas si Lorena, at mas mahigpit ang hawak niya sa sarili niyang braso.",
+    "\"Ang puso mo ay titimbangin,\" sabi ni Gabay. \"Ang isip mo ay susukatin. Hindi ako ang hahatol, Nuhra. Ako ang magsasabi sa iyo kung ano ang nakikita ng Kristal.\"",
+    "Hindi pa rin siya sumagot.",
+    "\"Nakita ng Kristal ang nakaraan mo,\" sabi ng Gabay, mas malumanay ngayon. \"Pati ang mga pagkakamali.\"",
+    "Parang may kamay na humawak sa dibdib niya at dahan-dahang pinisil.",
+    "\"Anumang kapintasan mo,\" sabi ni Gabay, \"ang puso at isip mo ang magdadala.\"",
+    "Walang sinabi si Nuhra. Walang kaya siyang sabihin. Sa unang pagkakataon sa mahabang panahon, may nagsabi sa kanya ng bagay na hindi niya narinig sa sinuman, kahit sa sarili niya, at hindi niya alam kung paano ito sasagutin.",
+    "Kaya hindi siya sumagot. Tumingin lang siya sa liwanag.",
+    "Sa likod niya, tahimik na tumingin si Lorena sa Kristal, at sa Gabay, at sa lalaking hindi kailanman makakapagpaliwanag kung bakit siya ang napili. Hindi siya makapaniwala. Ang Gabay na hindi kailanman sumagot sa sinuman, na tumanggi sa daan-daang kabataang may lakas at pag-asa, ay nagsalita sa lalaking ito nang walang pag-aatubili. Nang walang pagsubok. Nang walang paghihintay.",
+    "*Bakit siya?* naisip niya. At sa unang pagkakataon sa loob ng tatlumpu't limang taon, may naramdaman siyang hindi niya mapangalanan, hindi takot, hindi pag-asa, kundi magkahalo ang dalawa.",
+    "Sa likod ng liwanag, sa pader ng silid na tila naging salamin, may nakita si Nuhra na hindi niya inasahan: isang malawak at madilim na hangar, at sa gitna nito, nakahiga, napakalaki, isang Kalasag na nakahintay.",
+    "Hindi pa niya alam kung ano ang kahulugan niyon.",
+    "Hindi pa."
+  ],
+  "endNote": "Susunod: Kabanata 2, Ang Kristal."
+},
+{
+  "label": "Kabanata 2",
+  "title": "Coming soon",
+  "soon": true
+}
+    /*CHAPTERS-END:ang-pastol*/
+  ]
+},
+{
+  "id": "ang-pastol-komiks",
+  "cat": "komiks",
+  "coverBg": "/img/komiks/03-kristal.jpg",
+  "title": "Ang Pastol",
+  "subtitle": "Komiks",
+  "language": "Tagalog",
+  "status": "Ongoing",
+  "tags": ["Sci-fi", "Aksyon", "Tagalog"],
+  "lead": "The Pastol story as a vertical-scroll comic.",
+  "synopsis": ["Ang kuwento ng Ang Pastol sa anyong komiks, binabasa nang paibaba sa phone. Hindi ito pamalit sa nobela; magkasama silang lumalabas.", "Unang mga panel pa lang ito ng Episode 1. Idadagdag ang iba."],
+  "chapters": [
+{
+  "label": "Episode 1",
+  "title": "Ang Pagtanggap ng Liwanag",
+  "panels": [
+    {
+      "src": "/img/komiks/01-sunog.jpg",
+      "w": 896,
+      "h": 1200,
+      "alt": "Sa loob ng nasusunog na silid, lumuhod si Nuhra, naka-gear ng bumbero, at inilagay ang maskara sa mukha ng isang batang babae.",
+      "cap": "“Huminga ka lang. Ako na ang bahala.” — Nuhra"
+    },
+    {
+      "src": "/img/komiks/02-kamay.jpg",
+      "w": 896,
+      "h": 1200,
+      "alt": "Malapitang mukha ni Nuhra, tahimik, habang inaabot ang kamay sa ibabaw ng maliit at kumikinang na Kristal sa mesang bakal.",
+      "cap": "Dahan-dahang inabot ni Nuhra ang kamay niya."
+    },
+    {
+      "src": "/img/komiks/03-kristal.jpg",
+      "w": 896,
+      "h": 1200,
+      "alt": "Lumulutang at kumikinang ang Kristal sa palad ni Nuhra.",
+      "cap": "Ang Kristal ay nagliliwanag."
+    },
+    {
+      "src": "/img/komiks/04-liwanag.jpg",
+      "w": 896,
+      "h": 1200,
+      "alt": "Kinuyom ni Nuhra ang kamay sa paligid ng Kristal habang kumakalat sa balat niya ang puti-gintong liwanag."
+    },
+    {
+      "src": "/img/komiks/05-likod.jpg",
+      "w": 896,
+      "h": 1200,
+      "alt": "Tanaw mula sa likod ng balikat ni Nuhra: nagliliwanag ang nakakuyom niyang kamay sa ibabaw ng mesa."
+    },
+    {
+      "src": "/img/komiks/06-gabay.jpg",
+      "w": 896,
+      "h": 1200,
+      "alt": "Isang bilog na liwanag ang lumulutang sa madilim na silid. Nakaupo si Nuhra sa harap ng mesang bakal.",
+      "cap": "“Magandang umaga, Nuhra.” — Gabay"
+    },
+    {
+      "src": "/img/komiks/07-mukha.jpg",
+      "w": 896,
+      "h": 1003,
+      "alt": "Malapitang mukha ni Nuhra, nagulat, nakatingin sa liwanag sa kaliwa.",
+      "cap": [
+        "“Sino ka?” — Nuhra",
+        "“Tinatawag nila akong Gabay. Tatlumpu’t limang taon akong naghintay, hindi sa pinakamalakas, kundi sa iyo.” — Gabay"
+      ]
+    }
+  ],
+  "endNote": "Tuloy sa susunod na mga panel."
+},
+{
+  "label": "Episode 2",
+  "title": "Coming soon",
+  "soon": true
+}
+  ]
+},
+{
   "id": "alamat-ng-kuliglig", "coverBg": "/img/cover-alamat-ng-kuliglig.jpg",
   "cat": "alamat",
   "title": "Alamat ng Kuliglig",
@@ -2375,6 +2587,7 @@ var WORKS = [
   function readable(w){return w.chapters.filter(function(c){return !c.soon}).length}
   function artOf(w){return CATS[w.cat].art}
   function textOf(c){
+    if(c.panels) return c.panels.map(function(p){return [].concat(p.cap||[]).join(' ')}).join(' ');
     if(c.stanzas) return c.stanzas.map(function(s){return s.join(' ')}).join(' ');
     return (c.paras||[]).map(function(p){return typeof p==='string'?p:p.quote}).join(' ');
   }
@@ -2669,7 +2882,7 @@ var WORKS = [
     box.appendChild(sc);
   }
   function mountComments(w,n){
-    if(!GISCUS.categoryId||w.cat!=='novel') return;
+    if(!GISCUS.categoryId||w.cat!=='novel'&&w.cat!=='komiks') return;
     var term=w.id+'/ch'+n;
     var host=$('chapter'); if(!host) return;
     var sec=document.createElement('section'); sec.className='comments';
@@ -2740,9 +2953,11 @@ var WORKS = [
     var c=w.chapters[n-1];
     var calmFlip=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(current&&current.w===w&&current.n!==n&&!calmFlip) turnPage(n>current.n?1:-1);
-    var h='<p class="ch-label">'+esc(c.label)+', '+mins(c)+' min read</p><h1 tabindex="-1" id="read-title">'+esc(c.title||w.title)+'</h1>'+
-      '<div id="audio-slot"></div>'+(window.speechSynthesis?'<p class="listen-row" id="listen-row" hidden><button type="button" class="cm-btn" id="listen">\u25B6 Pakinggan</button> <button type="button" class="cm-btn" id="listen-stop" hidden>\u25A0 Itigil</button><small id="listen-note"></small></p>':'');
-    if(c.stanzas){
+    var h='<p class="ch-label">'+esc(c.label)+', '+(c.panels?c.panels.length+' panel':mins(c)+' min read')+'</p><h1 tabindex="-1" id="read-title">'+esc(c.title||w.title)+'</h1>'+
+      '<div id="audio-slot"></div>'+(window.speechSynthesis&&!c.panels?'<p class="listen-row" id="listen-row" hidden><button type="button" class="cm-btn" id="listen">\u25B6 Pakinggan</button> <button type="button" class="cm-btn" id="listen-stop" hidden>\u25A0 Itigil</button><small id="listen-note"></small></p>':'');
+    if(c.panels){
+      h+='<div class="strip">'+c.panels.map(function(p){return '<figure class="cpanel"><img src="'+p.src+'" alt="'+esc(p.alt||'')+'" width="'+(p.w||896)+'" height="'+(p.h||1200)+'" loading="lazy" decoding="async">'+(p.cap?'<figcaption>'+[].concat(p.cap).map(esc).join('<br>')+'</figcaption>':'')+'</figure>'}).join('')+'</div>';
+    }else if(c.stanzas){
       h+=c.stanzas.map(function(st){return '<p class="stanza">'+st.map(esc).join('<br>')+'</p>'}).join('');
     }else{
       (c.paras||[]).forEach(function(p,i){

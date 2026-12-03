@@ -16,6 +16,8 @@
   "ang-labindalawa/5": "2026-11-28",
   "ang-baston-ng-hangganan/1": "2026-11-25",
   "ang-baston-ng-hangganan/2": "2026-11-25",
+  "ang-pastol/1": "2026-12-03",
+  "ang-pastol-komiks/1": "2026-12-03",
   "alamat-ng-kuliglig/1": "2026-11-25",
   "alamat-ng-pinya/1": "2026-11-25",
   "tula-bago-sumikat-ang-araw/1": "2026-11-25",
@@ -29,6 +31,7 @@
   "huling-tagapag-ingat",
   "ang-labindalawa",
   "ang-baston-ng-hangganan",
+  "ang-pastol",
   "alamat-ng-kuliglig",
   "alamat-ng-pinya",
   "the-turtle-and-the-lizard",
@@ -84,5 +87,5 @@
   "tula-lambat/1",
   "tula-tahimik-na-kandila/1"
  ],
- "built": "2026-11-29"
+ "built": "2026-12-03"
 }
