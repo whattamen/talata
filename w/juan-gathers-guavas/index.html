@@ -499,6 +499,7 @@
 .cm-btn{font:inherit;font-size:.95rem;padding:.6rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .cm-btn:hover{background:rgba(0,0,0,.06)}
 .trailer{display:block;width:100%;max-width:360px;margin:0 auto;border-radius:8px;background:#000}
+.trailer.wide{max-width:720px}
 .listen-row{margin:.2rem 0 1rem;font-family:var(--sans)}
 .listen-row small{opacity:.7;margin-left:.4rem}
 #chapter .speaking{background:rgba(252,209,22,.18);border-radius:6px;transition:background .3s}
@@ -1978,6 +1979,9 @@ var WORKS = [
 {
   "id": "ang-baston-ng-hangganan",
   "cat": "novel",
+  "trailer": "/media/trailer-ang-baston-ng-hangganan.mp4",
+  "trailerPoster": "/media/trailer-ang-baston-ng-hangganan.jpg",
+  "trailerWide": true,
   "coverImg": "/img/ang-baston-ng-hangganan.jpg",
   "coverAlt": "Cover of Ang Baston ng Hangganan: a hooded young fighter in a green cloak sits on a mossy rock under a crescent moon, with a pair of sticks leaning beside him and a mallard duck at his feet.",
   "title": "Ang Baston ng Hangganan",
@@ -3420,7 +3424,7 @@ var WORKS = [
       '<button role="tab" id="tab-ch" aria-selected="false" aria-controls="panel-ch">Mga Kabanata</button>'+((w.world&&w.world.length)||(w.maps&&w.maps.length)?'<button role="tab" id="tab-wd" aria-selected="false" aria-controls="panel-wd">Mundo</button>':'')+(w.trailer?'<button role="tab" id="tab-tr" aria-selected="false" aria-controls="panel-tr">Trailer</button>':'')+'</div>'+
       '<div class="panel active" id="panel-syn" role="tabpanel" aria-labelledby="tab-syn">'+(w.synopsis||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+(w.credit?'<p class="credit">'+esc(w.credit)+'</p>':'')+'</div>'+
       '<div class="panel" id="panel-ch" role="tabpanel" aria-labelledby="tab-ch">'+chapterList(w)+'</div>'+
-      ((w.world&&w.world.length)||(w.maps&&w.maps.length)?'<div class="panel" id="panel-wd" role="tabpanel" aria-labelledby="tab-wd">'+worldPanel(w)+'</div>':'')+(w.trailer?'<div class="panel" id="panel-tr" role="tabpanel" aria-labelledby="tab-tr"><video class="trailer" controls playsinline preload="none" poster="'+esc(w.trailerPoster||'')+'" aria-label="Trailer ng '+esc(w.title)+'"><source src="'+esc(w.trailer)+'" type="video/mp4"></video></div>':'')+'</div>';
+      ((w.world&&w.world.length)||(w.maps&&w.maps.length)?'<div class="panel" id="panel-wd" role="tabpanel" aria-labelledby="tab-wd">'+worldPanel(w)+'</div>':'')+(w.trailer?'<div class="panel" id="panel-tr" role="tabpanel" aria-labelledby="tab-tr"><video class="trailer'+(w.trailerWide?' wide':'')+'" controls playsinline preload="none" poster="'+esc(w.trailerPoster||'')+'" aria-label="Trailer ng '+esc(w.title)+'"><source src="'+esc(w.trailer)+'" type="video/mp4"></video></div>':'')+'</div>';
     views.work.innerHTML=h;
     var tabs=views.work.querySelectorAll('[role="tab"]');
     tabs.forEach(function(t){t.addEventListener('click',function(){
