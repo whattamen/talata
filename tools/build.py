@@ -87,7 +87,8 @@ for k, c in CATS.items():
                   f'<h1>{esc(c["name"])}</h1><ul>{items}</ul>'))
 
 for w in WORKS:
-    img = covers.get(w['id'], '/og-default.jpg')
+    bg = w.get('coverBg') or ''
+    img = covers.get(w['id']) or (bg if bg.startswith('/') and os.path.exists(bg.lstrip('/')) else '/og-default.jpg')
     syn = ''.join(f'<p>{esc(x)}</p>' for x in (w.get('synopsis') or []))
     chl = ''.join(f'<li><a href="/read/{w["id"]}/{i}/">{esc(c["label"])}: {esc(c.get("title",""))}</a></li>'
                   for i, c in enumerate(w['chapters'], 1) if not c.get('soon'))
