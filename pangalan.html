@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ang Pangalan Mo sa Baybayin | Talata</title>
-<meta name="description" content="I-type ang pangalan mo at tingnan ito sa Baybayin, ang sinaunang panulat ng mga Tagalog. I-download bilang larawan at i-share sa MyDay o TikTok.">
+<title>Pangalan sa Baybayin: Isulat at Bumuo | Talata</title>
+<meta name="description" content="I-type ang pangalan mo at tingnan ito sa Baybayin, o bumuo ng bagong pangalang Pilipino na may kahulugan. Libre, at puwedeng i-download bilang larawan.">
 <meta property="og:title" content="Ang Pangalan Mo sa Baybayin | Talata">
 <meta property="og:description" content="I-type ang pangalan mo at tingnan ito sa Baybayin. Libre, at puwedeng i-download bilang larawan.">
 <meta property="og:image" content="https://talata-studio.com/og-default.jpg">
@@ -39,20 +39,53 @@ button:disabled{opacity:.45;cursor:default}
 .note h2{font:600 1.05rem Inter,system-ui,sans-serif;color:var(--ink);margin:0 0 6px}
 .note ul{padding-left:1.2rem;margin:.4rem 0}
 .foot{margin-top:36px;font-size:.85rem;color:var(--soft);text-align:center}
+
+.tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.tabs button{padding:.6rem 1.1rem;font-size:.95rem}
+.tabs button[aria-selected=true]{background:linear-gradient(#E2C58A,#C9A45C);color:#161512;border-color:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chips button{padding:.45rem .9rem;font-size:.88rem}
+.chips button[aria-pressed=true]{background:rgba(201,164,92,.22);color:var(--ink)}
+.gen-hint{color:var(--soft);font-size:.9rem;margin:0 0 14px}
+.mean{color:var(--ink);font-size:1rem;margin-top:12px;max-width:30rem;margin-inline:auto}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="/#/learn">&larr; Bumalik sa Aralin</a>
-  <h1>Ang Pangalan Mo sa Baybayin</h1>
-  <p class="lede">I-type ang pangalan mo at tingnan kung paano ito isusulat sa Baybayin, ang sinaunang panulat ng mga Tagalog. I-download at i-share sa MyDay, Instagram o TikTok.</p>
+  <h1>Pangalan sa Baybayin</h1>
+  <p class="lede">Isulat ang pangalan mo sa Baybayin, ang sinaunang panulat ng mga Tagalog, o bumuo ng bagong pangalan para sa tauhan ng kuwento. I-download at i-share sa MyDay, Instagram o TikTok.</p>
 
-  <label for="name">Pangalan</label>
-  <div class="row"><input id="name" type="text" maxlength="40" autocomplete="given-name" placeholder="Hal. Maria" value=""></div>
+  <div class="tabs" role="tablist" aria-label="Ano ang gusto mong gawin">
+    <button type="button" role="tab" id="tab-isulat" aria-selected="true" aria-controls="panel-isulat">Isulat ang pangalan ko</button>
+    <button type="button" role="tab" id="tab-bumuo" aria-selected="false" aria-controls="panel-bumuo">Bumuo ng pangalan</button>
+  </div>
+
+  <div id="panel-isulat" role="tabpanel" aria-labelledby="tab-isulat">
+    <label for="name">Pangalan</label>
+    <div class="row"><input id="name" type="text" maxlength="40" autocomplete="given-name" placeholder="Hal. Maria" value=""></div>
+  </div>
+
+  <div id="panel-bumuo" role="tabpanel" aria-labelledby="tab-bumuo" hidden>
+    <p class="gen-hint">Pindutin ang <b>Bumuo</b> at lalabas ang isang pangalan sa Baybayin. Mainam para sa tauhan ng kuwento, laro, o bagong palayaw.</p>
+    <div class="chips" role="group" aria-label="Uri ng pangalan">
+      <button type="button" data-mode="totoo" aria-pressed="true">Pangalang may kahulugan</button>
+      <button type="button" data-mode="likha" aria-pressed="false">Likhang pangalan (pantasya)</button>
+    </div>
+    <div class="chips" id="g-chips" role="group" aria-label="Para kanino">
+      <button type="button" data-g="" aria-pressed="true">Lahat</button>
+      <button type="button" data-g="b" aria-pressed="false">Babae</button>
+      <button type="button" data-g="l" aria-pressed="false">Lalaki</button>
+      <button type="button" data-g="u" aria-pressed="false">Pang-lahat</button>
+    </div>
+    <button class="main" id="gen" type="button">Bumuo ng pangalan</button>
+  </div>
 
   <div class="card" aria-live="polite">
     <div class="bay" id="bay" lang="tl-Tglg">ᜆᜎᜆ</div>
     <div class="latin" id="latin">TALATA</div>
+    <div class="mean" id="mean" hidden></div>
     <div class="how" id="how">Binasa bilang: ta-la-ta</div>
     <div class="btns">
       <button class="main" id="dl" type="button">I-download ang larawan</button>
@@ -118,6 +151,64 @@ button:disabled{opacity:.45;cursor:default}
   }
   inp.addEventListener('input',update); update();
 
+
+  var NAMES=[
+    ['Dalisay','b','busilak at walang bahid'],['Liwayway','b','ang simula ng umaga, bukang-liwayway'],['Luningning','b','kislap at kinang'],
+    ['Marikit','b','maganda at kaakit-akit'],['Mayumi','b','mahinhin at mahinahon'],['Mutya','b','perlas, mahalagang kayamanan'],
+    ['Ligaya','b','kasiyahan'],['Lualhati','b','dakilang karangalan'],['Diwata','b','espiritu ng kalikasan sa mga alamat'],
+    ['Amihan','b','malamig na hangin ng hilagang-silangan'],['Tadhana','b','itinakdang kapalaran'],['Ginhawa','b','luwag at kapayapaan ng pakiramdam'],
+    ['Bituin','b','tala sa langit'],['Mayari','b','diyosa ng buwan sa alamat ng mga Tagalog'],['Hanan','b','diyosa ng umaga sa alamat ng mga Tagalog'],
+    ['Lakambini','b','babaeng pinuno at gabay, tulad ng musa'],
+    ['Bayani','l','taong dakila ang paglilingkod sa kapwa'],['Lakan','l','pinunong maharlika noong unang panahon'],['Dakila','l','marangal at kahanga-hanga'],
+    ['Datu','l','pinuno ng barangay noong unang panahon'],['Bagwis','l','pakpak ng ibon'],['Kidlat','l','liwanag na sumasalpok sa langit'],
+    ['Tagumpay','l','pagwawagi'],['Dunong','l','karunungan'],['Bagani','l','mandirigma sa ilang katutubo ng Mindanao'],
+    ['Silangan','l','dako kung saan sumisikat ang araw'],['Lakandula','l','pinuno ng Tondo nang dumating ang mga Kastila'],
+    ['Tala','u','bituin'],['Alon','u','along dagat'],['Sinag','u','tanglaw ng araw'],['Tanglaw','u','sulo o ilaw na gabay'],
+    ['Hiraya','u','guniguni at pangarap'],['Banaag','u','bahagyang liwanag sa malayo'],['Hinahon','u','kalmado at malinaw ang isip'],
+    ['Kalayaan','u','kalayaan'],['Sandigan','u','masasandalan'],['Gabay','u','tagapatnubay']
+  ];
+  var ON=['b','d','g','h','k','l','m','n','p','s','t','w','y','b','k','l','m','s','t','ng'], VO=['a','a','a','i','i','u','o','e'], CO=['n','l','s','t','ng','r'];
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function likha(){
+    var n=2+(Math.random()<.45?1:0), out='', prev='';
+    for(var i=0;i<n;i++){
+      var o=pick(ON), v=pick(VO); if(i===0&&o==='ng')o='n';
+      var syl=o+v; if(syl===prev){o=pick(ON);syl=o+v}
+      prev=syl; out+=syl;
+    }
+    if(Math.random()<.4) out+=pick(CO);
+    return out.charAt(0).toUpperCase()+out.slice(1);
+  }
+  var tabIsulat=document.getElementById('tab-isulat'), tabBumuo=document.getElementById('tab-bumuo'), pIsulat=document.getElementById('panel-isulat'), pBumuo=document.getElementById('panel-bumuo'),
+      mean=document.getElementById('mean'), genBtn=document.getElementById('gen'), gchips=document.getElementById('g-chips'), mode='totoo', gsel='', last='';
+  function showTab(which){
+    var b=which==='bumuo';
+    tabIsulat.setAttribute('aria-selected',!b); tabBumuo.setAttribute('aria-selected',b);
+    pIsulat.hidden=b; pBumuo.hidden=!b;
+    if(b){ if(!mean.textContent) generate() } else { mean.hidden=true; mean.textContent=''; update() }
+  }
+  function generate(){
+    var name, text;
+    if(mode==='likha'){ name=likha(); text='Likhang pangalan para sa tauhan. Ikaw ang magbibigay ng kahulugan.' }
+    else{
+      var pool=NAMES.filter(function(n){return !gsel||n[1]===gsel||n[1]==='u'&&gsel==='u'}); if(gsel==='b'||gsel==='l') pool=NAMES.filter(function(n){return n[1]===gsel||n[1]==='u'});
+      var e=pick(pool); for(var t=0;t<6&&e[0]===last;t++) e=pick(pool);
+      name=e[0]; text=e[0]+': '+e[2]+'.';
+    }
+    last=name; inp.value=name; update(); mean.textContent=text; mean.hidden=false;
+  }
+  tabIsulat.addEventListener('click',function(){showTab('isulat')});
+  tabBumuo.addEventListener('click',function(){showTab('bumuo')});
+  genBtn.addEventListener('click',generate);
+  pBumuo.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){
+    mode=b.dataset.mode; pBumuo.querySelectorAll('[data-mode]').forEach(function(o){o.setAttribute('aria-pressed',o===b)}); gchips.hidden=(mode==='likha'); generate();
+  })});
+  gchips.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    gsel=b.dataset.g; gchips.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed',o===b)}); generate();
+  })});
+  inp.addEventListener('input',function(){mean.hidden=true;mean.textContent=''});
+  if(location.hash==='#bumuo') showTab('bumuo');
+
   function draw(){
     var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
     var g=x.createRadialGradient(W/2,H*.35,40,W/2,H*.45,H*.8);g.addColorStop(0,'#2a2013');g.addColorStop(1,'#0B0A08');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -131,6 +222,7 @@ button:disabled{opacity:.45;cursor:default}
     x.fillStyle='#F1DDA4';x.fillText(lat.textContent,W/2,H*.5+150);
     x.strokeStyle='#F7C83B';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(W/2-180,H*.5+185);x.bezierCurveTo(W/2-80,H*.5+165,W/2+60,H*.5+205,W/2+180,H*.5+180);x.stroke();
     x.fillStyle='#9A8D6E';x.font='500 30px Inter, system-ui, sans-serif';x.fillText(how.textContent,W/2,H*.5+250);
+    if(!mean.hidden&&mean.textContent){x.fillStyle='#F1DDA4';x.font='500 32px Inter, system-ui, sans-serif';var words=mean.textContent.split(' '),line='',yy=H*.5+330,lines=[];words.forEach(function(w){var t=line?line+' '+w:w;if(x.measureText(t).width>W-240&&line){lines.push(line);line=w}else line=t});lines.push(line);lines.slice(0,3).forEach(function(l,i){x.fillText(l,W/2,yy+i*44)})}
     x.fillStyle='#C9A45C';x.font='600 40px Cinzel, Georgia, serif';x.fillText('TALATA',W/2,H-150);
     x.fillStyle='#9A8D6E';x.font='500 28px Inter, system-ui, sans-serif';x.fillText('talata-studio.com/pangalan.html',W/2,H-105);
     return c;

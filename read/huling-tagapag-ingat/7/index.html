@@ -186,6 +186,13 @@
 .lp-txt>span:not(.lp-k):not(.lp-btn){font-size:.95rem;color:#efe6cf}
 .lp-btn{align-self:flex-start;margin-top:.4rem;padding:.55rem 1.1rem;border-radius:999px;background:#ffd76a;color:#1a0f00;font-weight:700}
 .laro-promo:hover .lp-btn{filter:brightness(1.08)}
+.name-promo{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.2rem;max-width:1250px;margin:1.2rem auto;margin-inline:max(16px,5vw);padding:1.1rem 1.4rem;border:1px solid var(--line,#2e2617);border-radius:14px;text-decoration:none;color:inherit;background:linear-gradient(90deg,rgba(201,164,92,.14),transparent 70%)}
+.name-promo .np-bay{font-family:var(--baybayin);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.3;letter-spacing:.06em;color:var(--gold-soft,#E2C58A)}
+.name-promo .np-txt{flex:1 1 15rem}
+.name-promo b{display:block;font-size:1.1rem;color:var(--head)}
+.name-promo .np-d{display:block;color:var(--muted);font-size:.92rem;margin-top:.15rem}
+.name-promo .np-go{padding:.55rem 1.1rem;border:1px solid var(--gold,#c9a45c);border-radius:999px;font-weight:600;font-size:.92rem;color:var(--gold-soft,#E2C58A)}
+.name-promo:hover .np-go{background:rgba(201,164,92,.18)}
 .site-head nav a.nav-laro .n-en{color:var(--gold,#c9a45c);font-weight:700}
 .bigkas-card{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;max-width:44rem;margin:0 0 2.5rem;padding:1.3rem 1.4rem;border:2px solid var(--sea);border-radius:6px;background:var(--paper,transparent)}
 .bigkas-card .bk-bay{font-size:2rem;line-height:1;color:var(--head)}
@@ -803,7 +810,7 @@ html[data-grace] #reader[data-theme="night"] .page h1{color:var(--head)}
     <div class="nd"><a href="#/katha" data-nav="katha" aria-haspopup="true" aria-expanded="false"><span class="n-en">Katha ▾</span><span class="n-bay" lang="tl-Tglg" aria-hidden="true">ᜃᜆ</span></a>
       <div class="dd" role="menu"><a role="menuitem" href="#/c/novel">📖 Nobela</a><a role="menuitem" href="#/c/komiks">🎞 Komiks</a><a role="menuitem" href="#/c/kids">🧒 Kuwentong Pambata</a><a role="menuitem" href="#/c/alamat">🌋 Alamat</a><a role="menuitem" href="#/c/tula">🕯 Tula</a></div></div>
     <div class="nd"><a href="#/learn" data-nav="learn" aria-haspopup="true" aria-expanded="false"><span class="n-en">Aralin ▾</span><span class="n-bay" lang="tl-Tglg" aria-hidden="true">ᜀᜇᜎᜒᜈ᜔</span></a>
-      <div class="dd" role="menu"><a role="menuitem" href="#/learn">🔤 Aralin</a><a role="menuitem" href="#/learn/laro">🎮 Laro</a><a role="menuitem" href="#/learn/info">📚 Materyales at Info</a></div></div>
+      <div class="dd" role="menu"><a role="menuitem" href="#/learn">🔤 Aralin</a><a role="menuitem" href="/pangalan.html">✍️ Pangalan sa Baybayin</a><a role="menuitem" href="#/learn/laro">🎮 Laro</a><a role="menuitem" href="#/learn/info">📚 Materyales at Info</a></div></div>
   </nav>
   <button class="theme-btn" id="theme" type="button">Dark</button>
 </header>
@@ -3795,6 +3802,7 @@ var WORKS = [
         '<a class="cover-link" href="#/w/'+f.id+'" aria-label="Buksan ang '+esc(f.title)+'">'+cover(f)+'<span class="sticker" aria-hidden="true">Libre ang Kabanata 1</span></a></div>';
     }
     h += '<a class="laro-promo" href="/laro.html" aria-label="Buksan ang Talata Laro"><img src="/img/salpakan-rebolusyon.jpg" alt="" loading="lazy"><div class="lp-txt"><span class="lp-k">BAGO · Libreng laro</span><b>Talata Laro</b><span>Heneral sa 3D (Katipunan laban sa Kastila), online kasama ang kaibigan, Alamat Quest, Tula Beats, Salitaan at Bituin.</span><span class="lp-btn">▶ Maglaro ngayon</span></div></a>';
+    h += '<a class="name-promo" href="/pangalan.html" aria-label="Buksan ang Pangalan sa Baybayin"><span class="np-bay" lang="tl-Tglg" aria-hidden="true">ᜉᜅᜎᜈ᜔</span><span class="np-txt"><b>Pangalan sa Baybayin</b><span class="np-d">Isulat ang pangalan mo sa Baybayin, o bumuo ng bagong pangalan para sa tauhan ng kuwento.</span></span><span class="np-go">Subukan</span></a>';
     h += ticker();
     h += resumeStrip();
     h += '<div id="latest-box"></div>';
@@ -4292,7 +4300,7 @@ var WORKS = [
       '<nav class="lt-tabs" aria-label="Aralin">'+LEARN_TABS.map(function(t){return '<a href="'+t[2]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join('')+'</nav><section class="section">';
     if(tab==='aralin'){
       h+='<div class="bigkas-card"><span class="bk-bay" lang="tl-Tglg" aria-hidden="true">ᜊᜒᜃᜐ᜔</span><div><span class="learn-kind">Makinig</span><h2>Bigkas: pakinggan ang Tagalog</h2><p>Pindutin ang speaker para marinig ang bawat salita. Pagbati, pagpapakilala, numero, pagkain, pandiwa, at may maikling listening quiz.</p></div><a class="bk-go" href="/bigkas.html">Simulan</a></div>'+
-        '<div class="bigkas-card"><span class="bk-bay" lang="tl-Tglg" aria-hidden="true">ᜉᜅᜎᜈ᜔</span><div><span class="learn-kind">Baybayin · Libre</span><h2>Ang pangalan mo sa Baybayin</h2><p>I-type ang pangalan mo, tingnan ito sa Baybayin, at i-download bilang larawan para sa MyDay o TikTok.</p></div><a class="bk-go" href="/pangalan.html">Subukan</a></div>'+
+        '<div class="bigkas-card"><span class="bk-bay" lang="tl-Tglg" aria-hidden="true">ᜉᜅᜎᜈ᜔</span><div><span class="learn-kind">Baybayin · Libre</span><h2>Pangalan sa Baybayin</h2><p>I-type ang pangalan mo o bumuo ng bagong pangalan, tingnan ito sa Baybayin, at i-download bilang larawan para sa MyDay o TikTok.</p></div><a class="bk-go" href="/pangalan.html">Subukan</a></div>'+
         '<div class="bigkas-card"><span class="bk-bay" lang="tl-Tglg" aria-hidden="true">ᜄᜓᜇᜓ</span><div><span class="learn-kind">Para sa mga guro · PDF</span><h2>Libreng worksheet sa Filipino</h2><p>Mga alamat at kuwentong-bayan na may talasalitaan, pag-unawa sa binasa, gawain, at susi sa pagwawasto. I-print at gamitin sa klase.</p></div><a class="bk-go" href="/guro.html">Buksan</a></div>'+renderPrimer();
     }else if(tab==='laro'){
       h+='<div class="bigkas-card"><span class="bk-bay" lang="tl-Tglg" aria-hidden="true">ᜎᜇᜓ</span><div><span class="learn-kind">Strategy · 1–2 players</span><h2>Heneral</h2><p>Larong digmaan na lihim ang ranggo. 21 piyesa, isang arbiter, at isang bandilang dapat ipagtanggol. Laban sa computer o sa kaibigan.</p></div><a class="bk-go" href="/laro.html#heneral">Laruin</a> <a class="bk-go" href="/laro.html#trailer">🎬 Trailer</a></div>'+
