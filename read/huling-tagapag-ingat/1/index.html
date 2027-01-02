@@ -507,6 +507,22 @@
 .cm-btn:hover{background:rgba(0,0,0,.06)}
 .trailer{display:block;width:100%;max-width:360px;margin:0 auto;border-radius:8px;background:#000}
 .trailer.wide{max-width:720px}
+#panel-ep{max-width:none}
+.eps{display:grid;gap:2.5rem}
+.ep{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:2rem;align-items:center}
+.ep-frame{aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.ep-frame iframe,.ep-play,.ep-play img{display:block;width:100%;height:100%;border:0}
+.ep-play{position:relative;padding:0;background:#000;cursor:pointer}
+.ep-play img{object-fit:contain;opacity:.85;transition:opacity .2s}
+.ep-play:hover img{opacity:1}
+.ep-play:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.ep-tri{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(0,0,0,.72);border:2px solid #f2cf83}
+.ep-tri::after{content:"";position:absolute;left:27px;top:20px;border-left:24px solid #f2cf83;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.ep-info h3{margin:0 0 .3rem}
+.panel .ep-links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1rem;font-family:var(--sans);font-size:1rem}
+.ep-links a{color:var(--text)}
+.panel .ep-note{margin-top:1.5rem;color:var(--muted);font-family:var(--sans);font-size:.9rem}
+@media (max-width:640px){.ep{grid-template-columns:1fr;gap:1rem}.ep-frame{max-width:300px;width:100%;margin:0 auto}.tabs{gap:.2rem .9rem;flex-wrap:wrap}.tabs button{font-size:.88rem}}
 .listen-row{margin:.2rem 0 1rem;font-family:var(--sans)}
 .listen-row small{opacity:.7;margin-left:.4rem}
 #chapter .speaking{background:rgba(252,209,22,.18);border-radius:6px;transition:background .3s}
@@ -2848,6 +2864,9 @@ var WORKS = [
   "trailer": "/media/trailer-ang-baston-ng-hangganan.mp4",
   "trailerPoster": "/media/trailer-ang-baston-ng-hangganan.jpg",
   "trailerWide": true,
+  "episodes": [
+    {"yt": "Jc3DN6Qo3C8", "label": "Episode 1", "title": "Nagtago siya para hindi mapili", "ch": 1}
+  ],
   "coverImg": "/img/ang-baston-ng-hangganan.jpg",
   "coverAlt": "Cover of Ang Baston ng Hangganan: a hooded young fighter in a green cloak sits on a mossy rock under a crescent moon, with a pair of sticks leaning beside him and a mallard duck at his feet.",
   "title": "Ang Baston ng Hangganan",
@@ -4784,6 +4803,18 @@ var WORKS = [
       return '<h3 class="book-h">'+esc(k)+'</h3><dl class="world">'+by[k].map(function(e){return '<dt>'+esc(e.name)+'</dt><dd>'+esc(e.text)+'</dd>'}).join('')+'</dl>';
     }).join('');
   }
+  /* ---------- mga episode sa YouTube: naglo-load lang ang player kapag pinindot ---------- */
+  function epButton(w,e){
+    return '<button type="button" class="ep-play" data-yt="'+esc(e.yt)+'" data-title="'+esc(e.label+': '+e.title)+'" aria-label="I-play ang '+esc(e.label+': '+e.title)+'">'+
+      '<img src="'+esc(e.poster||w.coverImg||'')+'" alt="" loading="lazy" decoding="async"><span class="ep-tri" aria-hidden="true"></span></button>';
+  }
+  function episodePanel(w){
+    return '<div class="eps">'+w.episodes.map(function(e,i){
+      return '<div class="ep"><div class="ep-frame" data-ep="'+i+'">'+epButton(w,e)+'</div><div class="ep-info"><h3>'+esc(e.label)+'</h3><p>'+esc(e.title)+'</p>'+
+        '<p class="ep-links">'+(e.ch?'<a href="#/read/'+w.id+'/'+e.ch+'">Basahin ang Kabanata '+e.ch+'</a>':'')+
+        '<a href="https://www.youtube.com/shorts/'+esc(e.yt)+'" target="_blank" rel="noopener">Buksan sa YouTube</a></p></div></div>';
+    }).join('')+'</div><p class="ep-note">Galing sa YouTube ang player, at naglo-load lang ito kapag pinindot mo.</p>';
+  }
   function renderWork(w){
     var n=readable(w), first=w.chapters.map(function(c){return !c.soon}).indexOf(true)+1;
     var rs=progress[w.id], resumeOk=rs&&validChapter(w,rs.ch);
@@ -4802,16 +4833,27 @@ var WORKS = [
       '<button class="btn btn-ghost" id="copy" type="button">Ibahagi</button>'+
       '<a class="btn btn-ghost" id="epub-dl" href="/epub/'+w.id+'.epub" download hidden>I-download (ePub)</a></div></div></div>'+
       '<div class="tabs" role="tablist" aria-label="Detalye"><button role="tab" id="tab-syn" aria-selected="true" aria-controls="panel-syn">Buod</button>'+
-      '<button role="tab" id="tab-ch" aria-selected="false" aria-controls="panel-ch">Mga Kabanata</button>'+((w.world&&w.world.length)||(w.maps&&w.maps.length)?'<button role="tab" id="tab-wd" aria-selected="false" aria-controls="panel-wd">Mundo</button>':'')+(w.trailer?'<button role="tab" id="tab-tr" aria-selected="false" aria-controls="panel-tr">Trailer</button>':'')+'</div>'+
+      '<button role="tab" id="tab-ch" aria-selected="false" aria-controls="panel-ch">Mga Kabanata</button>'+(w.episodes&&w.episodes.length?'<button role="tab" id="tab-ep" aria-selected="false" aria-controls="panel-ep">Panoorin</button>':'')+((w.world&&w.world.length)||(w.maps&&w.maps.length)?'<button role="tab" id="tab-wd" aria-selected="false" aria-controls="panel-wd">Mundo</button>':'')+(w.trailer?'<button role="tab" id="tab-tr" aria-selected="false" aria-controls="panel-tr">Trailer</button>':'')+'</div>'+
       '<div class="panel active" id="panel-syn" role="tabpanel" aria-labelledby="tab-syn">'+(w.synopsis||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+(w.credit?'<p class="credit">'+esc(w.credit)+'</p>':'')+'</div>'+
       '<div class="panel" id="panel-ch" role="tabpanel" aria-labelledby="tab-ch">'+chapterList(w)+'</div>'+
+      (w.episodes&&w.episodes.length?'<div class="panel" id="panel-ep" role="tabpanel" aria-labelledby="tab-ep">'+episodePanel(w)+'</div>':'')+
       ((w.world&&w.world.length)||(w.maps&&w.maps.length)?'<div class="panel" id="panel-wd" role="tabpanel" aria-labelledby="tab-wd">'+worldPanel(w)+'</div>':'')+(w.trailer?'<div class="panel" id="panel-tr" role="tabpanel" aria-labelledby="tab-tr"><video class="trailer'+(w.trailerWide?' wide':'')+'" controls playsinline preload="none" poster="'+esc(w.trailerPoster||'')+'" aria-label="Trailer ng '+esc(w.title)+'"><source src="'+esc(w.trailer)+'" type="video/mp4"></video></div>':'')+'</div>';
     views.work.innerHTML=h;
     var tabs=views.work.querySelectorAll('[role="tab"]');
     tabs.forEach(function(t){t.addEventListener('click',function(){
       tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);$(o.getAttribute('aria-controls')).classList.toggle('active',on)});
       var tv=views.work.querySelector('video'); if(tv&&t.id!=='tab-tr') tv.pause();
+      if(t.id!=='tab-ep') views.work.querySelectorAll('.ep-frame').forEach(function(f){if(f.querySelector('iframe')) f.innerHTML=epButton(w,w.episodes[+f.getAttribute('data-ep')])});
     })});
+    var epp=$('panel-ep');
+    if(epp) epp.addEventListener('click',function(ev){
+      var b=ev.target.closest('.ep-play'); if(!b) return;
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&playsinline=1&rel=0';
+      f.title=b.getAttribute('data-title'); f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+      f.referrerPolicy='strict-origin-when-cross-origin';
+      var box=b.parentNode; box.innerHTML=''; box.appendChild(f); f.focus();
+    });
     siteData(function(d){var a=$('epub-dl'); if(a&&d&&d.epub&&d.epub.indexOf(w.id)>-1) a.hidden=false});
     $('copy').addEventListener('click',function(){shareHere(w.title)});
     $('copy-old')&&$('copy-old').addEventListener('click',function(){
@@ -5155,13 +5197,14 @@ var WORKS = [
   function renderPolicy(kind){
     var h;
     if(kind==='privacy'){
-      h='<div class="cat-head"><h1 tabindex="-1" id="policy-title">Privacy</h1><p>Huling binago: Nobyembre 2026</p></div><section class="section policy">'+
+      h='<div class="cat-head"><h1 tabindex="-1" id="policy-title">Privacy</h1><p>Huling binago: Enero 2027</p></div><section class="section policy">'+
       '<h2 class="learn-h">Ano ang kinokolekta</h2><ul class="sub-list">'+
       '<li>Walang account at hindi hinihingan ng pangalan o email ang mambabasa para magbasa.</li>'+
       '<li><strong>Statistics.</strong> Gumagamit kami ng GoatCounter, isang serbisyong hindi gumagamit ng cookies at hindi sumusubaybay sa indibidwal. Binibilang lang nito kung aling mga pahina ang binuksan at, sa pangkalahatan, ang bansa at uri ng browser.</li>'+
       '<li><strong>Sa sarili mong browser.</strong> Itinatabi sa device mo ang progreso sa pagbabasa, light/dark mode, at laki ng letra. Hindi ito ipinapadala sa amin at maaari mong burahin anumang oras sa settings ng browser.</li>'+
       '<li><strong>Mga komento.</strong> Gumagamit ng GitHub (Giscus) ang mga komento. Kailangan ng GitHub account, at pampubliko ang komento mo kasama ang GitHub username mo. Sakop ito ng patakaran ng GitHub.</li>'+
       '<li><strong>Mga font.</strong> Galing sa Google Fonts ang ilang letra, kaya maaaring makita ng Google ang IP address mo kapag nagbukas ka ng pahina.</li>'+
+      '<li><strong>Mga video.</strong> Galing sa YouTube ang mga episode sa tab na Panoorin. Kapag pinindot mo ang play, makikita ng YouTube (Google) ang IP address mo at maaari itong mag-imbak ng impormasyon sa browser mo. Sakop ito ng patakaran ng Google. Walang naglo-load mula sa YouTube hangga\'t hindi mo pinipindot.</li>'+
       '<li><strong>Email.</strong> Kung susulatan mo kami o magsusumite ng akda, ang email mo at ang ilalagay mo ay gagamitin lang para sagutin ka at para sa pagsusumite. Hindi namin ito ibinebenta o ibinabahagi. Kung may email sign-up, gagamitin lang ito sa pagpapadala ng balita tungkol sa bagong kabanata, at may paraan para mag-unsubscribe.</li></ul>'+
       '<h2 class="learn-h">Mga tanong</h2><p>Sumulat sa <a href="mailto:kagawaran@talata-studio.com">kagawaran@talata-studio.com</a> kung gusto mong alamin o ipabura ang anumang may kinalaman sa iyo.</p></section>';
     }else{
