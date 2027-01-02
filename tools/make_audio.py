@@ -94,5 +94,32 @@ def refresh_site_data():
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
+PILOT = [
+    'Balang araw, babantayan niya ang Hangganan.',
+    'Pero ngayong umaga, nagtatago siya sa puno.',
+    'Maganda ang plano. Ang problema lang ay si Kapitan.',
+    'Wala ako rito.',
+    'Magaling si Jasper sa dalawang bagay: ang tumakbo at ang umakyat.',
+    'Hindi kasama roon ang bumagsak.',
+    'Sa harap niya: ang Tanod ng Hangganan. At isang saging.',
+    'Ikaw.',
+    'Magaling lang po akong tumakbo.',
+    'Iyon ang una.',
+    'Makinis ang hawakan, na parang matagal nang hinahawakan ng ibang kamay.',
+    'At ang itik po?',
+    'Hindi.',
+    'Basahin ang Kabanata 1 sa talata studio dot com.',
+]
+
+
+def pilot():
+    """Mga linya ng pilot video (branch na ito lang)."""
+    prov = azure if os.environ.get('AZURE_SPEECH_KEY') else edge
+    out = os.path.join(ROOT, 'audio', 'pilot-baston'); os.makedirs(out, exist_ok=True)
+    for i, t in enumerate(PILOT, 1):
+        data = prov([normalize(t)], 'fil-PH-BlessicaNeural', '-5%')
+        open(os.path.join(out, f'{i:02d}.mp3'), 'wb').write(data); print(prov.__name__, i, normalize(t), len(data))
+
+
 if __name__ == '__main__':
-    main()
+    pilot()
